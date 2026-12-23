@@ -67,3 +67,20 @@ Questions and answers from review. Each answer is a decision to build against.
 - 3D: 4x mesh (Settings > High detail, on by default; turn off on a slow device), environment lighting, wet-tissue and enamel materials, new nose shape, lung lobes, rebuilt tongue (no folds), mouth floor that drops into the throat.
 - Tests: `node tests/mouth3d.headless.js [folder]` now also checks Mandarin and the 4x detail.
 - To do: check the Mandarin mouth shapes and the video picks with a Mandarin teacher; try High detail on the iPad.
+
+## Twisters and improvement notes (v3.1, 2026-12)
+
+Decisions:
+
+- The model voice for twisters is the family's own recorded voice, never a computer voice. Imitation is the point.
+- One clip per line. A grown-up records in "Record our voices"; "Listen & copy" plays it (normal or slow), records a turn, and plays both back to back. The child's turns are not saved or uploaded.
+- Clips are kept on the device and, when signed in, in the private `speech-therapy` bucket under `twisters/<item>-<line>`.
+- 14 English and 14 Mandarin items in `app/twisters_data.js`. Do not renumber the lines of an item that has recordings.
+- Notes for improvement (in ⚙️) go to the family table `gen_notes` with `project = 'Speech Therapy'`, status open / done. The old free-text notes were copied there as ST-OLD-1 to 3.
+- Checks: `node tests/twisters.headless.js [folder]` (fake microphone, mocked database).
+
+To do:
+
+- [ ] Test recording and playback on the iPad, and sharing between two signed-in devices.
+- [ ] Read through the traditional Chinese twisters before recording: wording varies, and it was not checked against a printed source.
+- [ ] Each device still creates its own "Felix" profile, so survey answers and About notes are split across several. Merge them.

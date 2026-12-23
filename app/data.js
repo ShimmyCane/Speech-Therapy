@@ -129,6 +129,41 @@ house: h|H ou|AW s|S e|-
 sink: s|S i|IH n|N k|K
 bees: b|B ee|IY s|Z
 kiss: k|K i|IH ss|S`],
+  ['sstart', 'S at the start', 'Start with a clean snake sound: sss, then the rest of the word.', `
+sea: s|S ea|IY
+sun: s|S u|AH n|N
+sock: s|S o|AA ck|K
+soap: s|S oa|OW p|P
+sand: s|S a|AE n|N d|D
+seed: s|S ee|IY d|D
+seal: s|S ea|IY l|L
+sail: s|S ai|EY l|L
+sit: s|S i|IH t|T
+sing: s|S i|IH ng|NG
+soup: s|S ou|UW p|P
+six: s|S i|IH x|K S
+seven: s|S e|EH v|V e|AH n|N
+salad: s|S a|AE l|L a|AH d|D
+sunny: s|S u|AH nn|N y|IY
+sorry: s|S o|AA rr|R y|IY`],
+  ['send', 'S at the end', 'Finish the word with a clean snake sound: keep the air going.', `
+bus: b|B u|AH s|S
+yes: y|Y e|EH s|S
+gas: g|G a|AE s|S
+ice: i|AY c|S e|-
+rice: r|R i|AY c|S e|-
+face: f|F a|EY c|S e|-
+kiss: k|K i|IH ss|S
+miss: m|M i|IH ss|S
+dress: d|D r|R e|EH ss|S
+glass: g|G l|L a|AE ss|S
+house: h|H ou|AW s|S e|-
+mouse: m|M ou|AW s|S e|-
+juice: j|JH ui|UW c|S e|-
+cats: c|K a|AE t|T s|S
+hats: h|H a|AE t|T s|S
+boats: b|B oa|OW t|T s|S
+cups: c|K u|AH p|P s|S`],
   ['rl', 'R and L', 'Tongue-back R sounds and tongue-tip L sounds.', `
 rain: r|R ai|EY n|N
 run: r|R u|AH n|N

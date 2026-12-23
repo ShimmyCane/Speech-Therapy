@@ -196,6 +196,12 @@ const DECKS = [
     ['找', 'zhao3', 'look for'], ['草', 'cao3', 'grass'], ['炒', 'chao3', 'stir-fry'], ['日', 'ri4', 'sun, day'],
     ['人', 'ren2', 'person'], ['说', 'shuo1', 'speak'], ['坐', 'zuo4', 'sit'], ['是', 'shi4', 'yes, is'],
   ]],
+  ['ssh', 's or sh', 'Flat tongue s against curled tongue sh. Mandarin words do not end in s, so all of these start with it.', [
+    ['三', 'san1', 'three'], ['山', 'shan1', 'mountain'], ['四', 'si4', 'four'], ['十', 'shi2', 'ten'], ['丝', 'si1', 'silk'], ['诗', 'shi1', 'poem'],
+    ['扫', 'sao3', 'sweep'], ['少', 'shao3', 'few'], ['苏', 'su1', 'Su (a name)'], ['书', 'shu1', 'book'], ['森', 'sen1', 'forest'], ['深', 'shen1', 'deep'],
+    ['伞', 'san3', 'umbrella'], ['松鼠', 'song1 shu3', 'squirrel'], ['送', 'song4', 'give'], ['色', 'se4', 'colour'], ['酸', 'suan1', 'sour'],
+    ['嫂嫂', 'sao3 sao5', 'sister-in-law'], ['水', 'shui3', 'water'], ['手', 'shou3', 'hand'], ['树', 'shu4', 'tree'], ['狮子', 'shi1 zi5', 'lion'],
+  ]],
   ['jqx', 'j, q, x and ü', 'Smiley-tongue sounds, and the round-lipped ü.', [
     ['鸡', 'ji1', 'chicken'], ['七', 'qi1', 'seven'], ['西', 'xi1', 'west'], ['家', 'jia1', 'home'], ['去', 'qu4', 'go'],
     ['学', 'xue2', 'learn'], ['鱼', 'yu2', 'fish'], ['雨', 'yu3', 'rain'], ['女', 'nv3', 'girl'], ['绿', 'lv4', 'green'],

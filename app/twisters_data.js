@@ -1,0 +1,193 @@
+// S and SH practice texts for the Twisters tab: tongue twisters, poems and short stories.
+// A grown-up records each line; the child listens and copies.
+// English: [..] marks an S sound, {..} marks an SH sound (checked against the CMU pronouncing dictionary).
+// Chinese: [characters, pinyin as spoken]. S and SH are read from the pinyin.
+// Do not renumber lines of an item that has recordings: a clip is filed under item id + line number.
+export const TWISTERS = {
+  en: [
+    { id: "en-s-start", icon: "🐍", kind: "warm-up", focus: "s", title: "S at the start", source: "our own", lines: [
+      "[s]un, [s]ock, [s]it",
+      "[s]ea, [s]and, [s]oap",
+      "[s]even [s]oft [s]eals",
+      "[s]i[x] [s]unny [s]eeds",
+    ] },
+    { id: "en-s-end", icon: "🚌", kind: "warm-up", focus: "s", title: "S at the end", source: "our own", lines: [
+      "bu[s], ye[s], ga[s]",
+      "i[c]e, ri[c]e, fa[c]e",
+      "ki[ss], mi[ss], dre[ss]",
+      "cat[s], hat[s], boat[s]",
+    ] },
+    { id: "en-s-sh", icon: "👯", kind: "pairs", focus: "both", title: "S or SH?", source: "our own", lines: [
+      "[s]ea, {sh}e",
+      "[s]ip, {sh}ip",
+      "[s]ock, {sh}ock",
+      "[s]eat, {sh}eet",
+      "[s]ell, {sh}ell",
+    ] },
+    { id: "en-swan", icon: "🦢", kind: "twister", focus: "s", title: "Swan swam", source: "traditional", lines: [
+      "[S]wan [s]wam over the [s]ea.",
+      "[S]wim, [s]wan, [s]wim!",
+      "[S]wan [s]wam back again.",
+      "Well [s]wum, [s]wan!",
+    ] },
+    { id: "en-snails", icon: "🐌", kind: "twister", focus: "s", title: "Slippery snails", source: "traditional", lines: [
+      "[S]i[x] [s]lippery [s]nails",
+      "[s]lid [s]lowly [s]eaward.",
+    ] },
+    { id: "en-silly", icon: "🧦", kind: "twister", focus: "s", title: "Silly sentences", source: "our own", lines: [
+      "[S]am [s]ees [s]i[x] [s]nake[s].",
+      "[S]even [s]nake[s] [s]leep by the [s]tream.",
+      "[S]ue [s]aw a [s]ock in the [s]oup.",
+    ] },
+    { id: "en-shells", icon: "🐚", kind: "twister", focus: "both", title: "She sells seashells", source: "traditional", lines: [
+      "{Sh}e [s]ells [s]ea{sh}ells by the [s]ea{sh}ore.",
+      "The {sh}ells {sh}e [s]ells are [s]ea{sh}ells, I'm {s}ure.",
+      "[S]o if {sh}e [s]ells [s]ea{sh}ells on the [s]ea{sh}ore,",
+      "then I'm {s}ure {sh}e [s]ells [s]ea{sh}ore {sh}ells.",
+    ] },
+    { id: "en-shoeshine", icon: "👞", kind: "twister", focus: "both", title: "Susie at the shoeshine shop", source: "traditional", lines: [
+      "I [s]aw [S]usie [s]itting in a {sh}oe{sh}ine {sh}op.",
+      "Where {sh}e [s]it[s] {sh}e {sh}ines,",
+      "and where {sh}e {sh}ines {sh}e [s]it[s].",
+    ] },
+    { id: "en-sally", icon: "🐑", kind: "twister", focus: "both", title: "Silly Sally", source: "traditional", lines: [
+      "[S]illy [S]ally [s]wiftly {sh}ooed",
+      "[s]even [s]illy {sh}eep.",
+      "The [s]even [s]illy {sh}eep [S]illy [S]ally {sh}ooed",
+      "{sh}illy-{sh}allied [s]outh.",
+    ] },
+    { id: "en-seaside", icon: "🏖️", kind: "poem", focus: "both", title: "At the Sea-side", source: "Robert Louis Stevenson", lines: [
+      "When I was down be[s]ide the [s]ea",
+      "A wooden [s]pade they gave to me",
+      "To dig the [s]andy {sh}ore.",
+      "My holes were empty like a cup.",
+      "In every hole the [s]ea came up,",
+      "Till it could come no more.",
+    ] },
+    { id: "en-sixpence", icon: "🥧", kind: "poem", focus: "s", title: "Sing a song of sixpence", source: "nursery rhyme", lines: [
+      "[S]ing a [s]ong of [s]i[x]pen[c]e,",
+      "A pocket full of rye;",
+      "Four and twenty blackbirds",
+      "Baked in a pie.",
+      "When the pie was opened,",
+      "The birds began to [s]ing;",
+      "Wasn't that a dainty di{sh}",
+      "To [s]et before the king?",
+    ] },
+    { id: "en-snail", icon: "🐌", kind: "story", focus: "s", title: "Sam and the snail", source: "our own", lines: [
+      "[S]am [s]at on the [s]and.",
+      "He [s]aw a [s]mall [s]nail.",
+      "“Hello, [s]nail!” [s]aid [S]am.",
+      "“{Sh}h,” [s]aid the [s]nail. “I'm a[s]leep.”",
+      "[S]o [S]am [s]at [s]till be[s]ide it.",
+    ] },
+    { id: "en-soup", icon: "🍲", kind: "story", focus: "both", title: "Sunny's soup", source: "our own", lines: [
+      "[S]unny made [s]ome [s]oup.",
+      "{Sh}e [s]tirred it [s]i[x] times.",
+      "{Sh}e put in [s]alt and [s]pinach.",
+      "“[S]ip it [s]lowly,” {sh}e [s]aid.",
+      "“Ye[s]! It'[s] [s]uper [s]oup!”",
+    ] },
+    { id: "en-seal", icon: "🦭", kind: "story", focus: "both", title: "The seal and the shoe", source: "our own", lines: [
+      "A [s]eal [s]aw a {sh}iny {sh}oe.",
+      "He {sh}owed it to a {sh}eep.",
+      "“Is thi[s] {sh}oe yours?” [s]aid the [s]eal.",
+      "“No,” [s]aid the {sh}eep, “I [s]leep in [s]ock[s].”",
+      "[S]o the [s]eal [s]ailed off to [s]earch.",
+    ] },
+  ],
+  zh: [
+    { id: "zh-s-start", icon: "🐍", kind: "warm-up", focus: "s", title: "s 的声音", gloss: "S words", source: "our own", lines: [
+      ["三、伞、色", "sān sǎn sè"],
+      ["扫、送、酸", "sǎo sòng suān"],
+      ["四岁、嫂嫂", "sì suì sǎo sao"],
+      ["森林里的松树", "sēn lín lǐ de sōng shù"],
+    ] },
+    { id: "zh-s-sh", icon: "👯", kind: "pairs", focus: "both", title: "s 还是 sh？", gloss: "S or SH?", source: "our own", lines: [
+      ["四，十", "sì shí"],
+      ["三，山", "sān shān"],
+      ["扫，少", "sǎo shǎo"],
+      ["苏，书", "sū shū"],
+      ["丝，诗", "sī shī"],
+    ] },
+    { id: "zh-four-ten", icon: "🔟", kind: "twister", focus: "both", title: "四和十", gloss: "Four and ten", source: "traditional", lines: [
+      ["四是四，十是十，", "sì shì sì shí shì shí"],
+      ["十四是十四，", "shí sì shì shí sì"],
+      ["四十是四十。", "sì shí shì sì shí"],
+      ["别把十四说成四十，", "bié bǎ shí sì shuō chéng sì shí"],
+      ["别把四十说成十四。", "bié bǎ sì shí shuō chéng shí sì"],
+    ] },
+    { id: "zh-mountains", icon: "⛰️", kind: "twister", focus: "both", title: "三山四水", gloss: "Three hills, four streams", source: "traditional", lines: [
+      ["三山撑四水，", "sān shān chēng sì shuǐ"],
+      ["四水绕三山。", "sì shuǐ rào sān shān"],
+      ["三山四水春常在，", "sān shān sì shuǐ chūn cháng zài"],
+      ["四水三山四时春。", "sì shuǐ sān shān sì shí chūn"],
+    ] },
+    { id: "zh-march", icon: "🧗", kind: "twister", focus: "both", title: "三月三", gloss: "Xiao San climbs the hill", source: "traditional", lines: [
+      ["三月三，小三去登山。", "sān yuè sān xiǎo sān qù dēng shān"],
+      ["上山又下山，下山又上山。", "shàng shān yòu xià shān xià shān yòu shàng shān"],
+      ["登了三次山，跑了三里三。", "dēng le sān cì shān pǎo le sān lǐ sān"],
+      ["出了一身汗，湿了三件衫。", "chū le yì shēn hàn shī le sān jiàn shān"],
+      ["小三山上大声喊：", "xiǎo sān shān shàng dà shēng hǎn"],
+      ["“离天只有三尺三！”", "lí tiān zhǐ yǒu sān chǐ sān"],
+    ] },
+    { id: "zh-lions", icon: "🦁", kind: "twister", focus: "both", title: "石狮子和涩柿子", gloss: "Stone lions and sour persimmons", source: "shortened from a traditional one", lines: [
+      ["山前有四十四棵柿子树，", "shān qián yǒu sì shí sì kē shì zi shù"],
+      ["山后有四十四只石狮子。", "shān hòu yǒu sì shí sì zhī shí shī zi"],
+      ["石狮子想吃涩柿子，", "shí shī zi xiǎng chī sè shì zi"],
+      ["涩柿子不给石狮子吃。", "sè shì zi bù gěi shí shī zi chī"],
+    ] },
+    { id: "zh-dates", icon: "🌳", kind: "twister", focus: "s", title: "三哥三嫂子", gloss: "Borrowing sour dates", source: "traditional", lines: [
+      ["三哥三嫂子，", "sān gē sān sǎo zi"],
+      ["借给我三斗三升酸枣子。", "jiè gěi wǒ sān dǒu sān shēng suān zǎo zi"],
+      ["等我明年树上结了酸枣子，", "děng wǒ míng nián shù shàng jiē le suān zǎo zi"],
+      ["再还给三哥三嫂子。", "zài huán gěi sān gē sān sǎo zi"],
+    ] },
+    { id: "zh-teacher", icon: "📰", kind: "twister", focus: "both", title: "史老师", gloss: "Teacher Shi (harder)", source: "traditional", lines: [
+      ["史老师，讲时事，", "shǐ lǎo shī jiǎng shí shì"],
+      ["常学时事长知识。", "cháng xué shí shì zhǎng zhī shi"],
+      ["时事学习看报纸，", "shí shì xué xí kàn bào zhǐ"],
+      ["报纸登的是时事。", "bào zhǐ dēng de shì shí shì"],
+      ["常看报纸要多思，", "cháng kàn bào zhǐ yào duō sī"],
+      ["心里装着天下事。", "xīn lǐ zhuāng zhe tiān xià shì"],
+    ] },
+    { id: "zh-painting", icon: "🖼️", kind: "poem", focus: "both", title: "画", gloss: "A painting", source: "classic poem", lines: [
+      ["远看山有色，", "yuǎn kàn shān yǒu sè"],
+      ["近听水无声。", "jìn tīng shuǐ wú shēng"],
+      ["春去花还在，", "chūn qù huā hái zài"],
+      ["人来鸟不惊。", "rén lái niǎo bù jīng"],
+    ] },
+    { id: "zh-hermit", icon: "🌲", kind: "poem", focus: "both", title: "寻隐者不遇", gloss: "Looking for the hermit", source: "贾岛 Jia Dao", lines: [
+      ["松下问童子，", "sōng xià wèn tóng zǐ"],
+      ["言师采药去。", "yán shī cǎi yào qù"],
+      ["只在此山中，", "zhǐ zài cǐ shān zhōng"],
+      ["云深不知处。", "yún shēn bù zhī chù"],
+    ] },
+    { id: "zh-village", icon: "🏘️", kind: "poem", focus: "both", title: "山村咏怀", gloss: "Counting through the village", source: "邵雍 Shao Yong", lines: [
+      ["一去二三里，", "yí qù èr sān lǐ"],
+      ["烟村四五家。", "yān cūn sì wǔ jiā"],
+      ["亭台六七座，", "tíng tái liù qī zuò"],
+      ["八九十枝花。", "bā jiǔ shí zhī huā"],
+    ] },
+    { id: "zh-squirrel", icon: "🐿️", kind: "story", focus: "both", title: "小松鼠", gloss: "The little squirrel", source: "our own", lines: [
+      ["小松鼠，住树上。", "xiǎo sōng shǔ zhù shù shàng"],
+      ["早上起来扫树叶。", "zǎo shang qǐ lái sǎo shù yè"],
+      ["扫了三下，看见三颗松子。", "sǎo le sān xià kàn jiàn sān kē sōng zǐ"],
+      ["松鼠说：“送给叔叔吃！”", "sōng shǔ shuō sòng gěi shū shu chī"],
+    ] },
+    { id: "zh-teeth", icon: "🪥", kind: "story", focus: "both", title: "小狮子刷牙", gloss: "Little lion brushes teeth", source: "our own", lines: [
+      ["小狮子，爱刷牙。", "xiǎo shī zi ài shuā yá"],
+      ["上刷刷，下刷刷，", "shàng shuā shuā xià shuā shuā"],
+      ["刷了三十三秒钟。", "shuā le sān shí sān miǎo zhōng"],
+      ["牙齿白，笑声响。", "yá chǐ bái xiào shēng xiǎng"],
+      ["妈妈夸他是好狮子。", "mā ma kuā tā shì hǎo shī zi"],
+    ] },
+    { id: "zh-birthday", icon: "🎂", kind: "story", focus: "both", title: "森林里的生日", gloss: "A birthday in the forest", source: "our own", lines: [
+      ["森林里，过生日。", "sēn lín lǐ guò shēng rì"],
+      ["小蛇送来四个柿子。", "xiǎo shé sòng lái sì ge shì zi"],
+      ["松鼠送来三颗松子。", "sōng shǔ sòng lái sān kē sōng zǐ"],
+      ["狮子唱了一首生日歌。", "shī zi chàng le yì shǒu shēng rì gē"],
+      ["大家笑哈哈。", "dà jiā xiào hā hā"],
+    ] },
+  ],
+};
