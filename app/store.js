@@ -123,6 +123,11 @@ export function unlock() { const p = active(); p.locked = false; p.updated = now
 // ---- Supabase sync (optional) ----
 let sb = null, session = null, syncTimer = null;
 export const syncState = { status: 'local only', detail: '', signedIn: false };
+// For the Twisters recordings and the improvement notes, which share this sign-in.
+export const client = () => (session ? sb : null);
+const signedInHooks = new Set();
+export const onSignedIn = (fn) => signedInHooks.add(fn);
+const announceSignIn = () => signedInHooks.forEach((fn) => fn());
 function setSync(status, detail = '') { syncState.status = status; syncState.detail = detail; listeners.forEach((fn) => fn()); }
 
 export async function initSync() {
@@ -132,7 +137,7 @@ export async function initSync() {
     const { data: s } = await sb.auth.getSession();
     session = s.session; syncState.signedIn = !!session;
     setSync(session ? 'signed in' : 'local only', session ? '' : 'Sign in under Settings to sync.');
-    if (session) await pull();
+    if (session) { await pull(); announceSignIn(); }
   } catch (e) { setSync('local only', 'Database unreachable: ' + (e.message || e)); }
 }
 function loadScript(src) {
@@ -143,7 +148,7 @@ export async function signIn(email, password) {
   if (!sb) return { error: 'No database connection' };
   const { data: d, error } = await sb.auth.signInWithPassword({ email, password });
   if (error) { setSync('local only', error.message); return { error: error.message }; }
-  session = d.session; syncState.signedIn = true; setSync('signed in'); await pull(); await push(); return {};
+  session = d.session; syncState.signedIn = true; setSync('signed in'); await pull(); await push(); announceSignIn(); return {};
 }
 export async function signOut() { if (sb) await sb.auth.signOut(); session = null; syncState.signedIn = false; setSync('local only'); }
 function scheduleSync() { if (!session) return; clearTimeout(syncTimer); syncTimer = setTimeout(() => push().catch(() => {}), 1500); }
@@ -195,9 +200,11 @@ export async function pull() {
 export async function checkTables() {
   if (!sb || !session) return 'Sign in first.';
   const out = [];
-  for (const t of ['speech_v2_profiles', 'speech_v2_survey_answers', 'speech_v2_word_flags', 'speech_v2_versions']) {
+  for (const t of ['speech_v2_profiles', 'speech_v2_survey_answers', 'speech_v2_word_flags', 'speech_v2_versions', 'gen_notes']) {
     const { error, count } = await sb.from(t).select('*', { count: 'exact', head: true });
     out.push(`${t}: ${error ? 'MISSING or blocked (' + error.message + ')' : count + ' rows'}`);
   }
+  const clips = await sb.storage.from('speech-therapy').list('twisters', { limit: 1000 });
+  out.push(`recordings: ${clips.error ? 'blocked (' + clips.error.message + ')' : clips.data.length + ' files'}`);
   return out.join('\n');
 }

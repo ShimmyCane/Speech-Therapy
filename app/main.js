@@ -2,17 +2,23 @@ import { GROUPS, SOUNDS, SOUND_ORDER, DECKS, WORDS, SURVEY, VIDEOS, VIDEO_TOPICS
 import { TONES, TONE_NAMES } from './data_zh.js';
 import { mouthSVG, anatomySVG, PARTS } from './diagram.js';
 import * as store from './store.js';
+import * as twisters from './twisters.js';
+import * as clips from './clips.js';
+import * as notes from './notes.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const TABS = [
+  { id: 'twisters', icon: '👅', name: 'Twisters' },
   { id: 'survey', icon: '🧭', name: 'Survey' },
   { id: 'videos', icon: '▶️', name: 'Videos' },
   { id: 'diagrams', icon: '🖼️', name: 'Diagrams' },
   { id: 'mouth3d', icon: '🧊', name: '3D Mouth' },
   { id: 'words', icon: '🃏', name: 'Words' },
 ];
+const APP_VERSION = '3.1';
 const APP_VERSIONS = [
+  { v: APP_VERSION, date: '2026-12-23', text: 'Twisters tab: 14 English and 14 Mandarin S and SH tongue twisters, poems and stories, read in the family’s own recorded voices. Notes for improvement with open and done, saved to the family list. New S word decks.' },
   { v: '3.0', date: '2026-11-21', text: 'Chinese (Mandarin) mode: a Settings switch turns every tab to Mandarin initials, finals and tones, with pitch contours. 3D model at 4x mesh detail with nicer lighting and materials. V2 archived.' },
   { v: '2.1', date: '2026-11-21', text: '3D model shows the whole speech system from lungs to nose, with airflow that matches each sound. Archived as V2.' },
   { v: '2.0', date: '2026-11-12', text: 'New home with five tabs: Survey, Videos, Diagrams, 3D Mouth, Words. One colour system for how the mouth moves. People profiles with notes, lock-in and a version log. V1 archived.' },
@@ -108,6 +114,7 @@ function renderTabs() {
 function go(tab, opts = {}) {
   if (st.tab === 'words' && tab !== 'words') flushPractice();
   if (st.tab === 'mouth3d' && tab !== 'mouth3d' && st.three) st.three.pause(true);
+  if (st.tab === 'twisters' && tab !== 'twisters') twisters.leave();
   st.tab = tab;
   if (location.hash.slice(1) !== tab) history.replaceState(null, '', '#' + tab);
   renderTabs(); renderScreen();
@@ -116,8 +123,9 @@ function go(tab, opts = {}) {
   return opts;
 }
 function renderScreen() {
-  const fn = { survey: renderSurvey, videos: renderVideos, diagrams: renderDiagrams, mouth3d: renderMouth3D, words: renderWords }[st.tab];
+  const fn = { twisters: (root) => twisters.renderTwisters(root, { toast, setLang: switchLanguage }), survey: renderSurvey, videos: renderVideos, diagrams: renderDiagrams, mouth3d: renderMouth3D, words: renderWords }[st.tab];
   $('#screen').innerHTML = '';
+  $('#legend').classList.toggle('hidden', st.tab === 'twisters'); // the mouth colour key is not used there
   fn($('#screen'));
   $('#who').textContent = store.active().name;
   $('#lock-pill').classList.toggle('hidden', !store.active().locked);
@@ -464,6 +472,15 @@ window.addEventListener('pagehide', () => flushPractice());
 
 /* ---------- SETTINGS ---------- */
 
+function noteContext() {
+  let label = TABS.find((t) => t.id === st.tab)?.name || st.tab;
+  if (st.tab === 'twisters') label = twisters.noteLabel();
+  else if (st.tab === 'words') label = `Words · ${st.deckId}${st.deckOrder.length ? ' · ' + st.deckOrder[st.cardIdx % st.deckOrder.length] : ''}`;
+  else if (st.tab === 'diagrams') label = `Diagrams · ${SOUNDS[st.sound]?.spell || st.sound}`;
+  else if (st.tab === 'mouth3d') label = `3D Mouth · ${st.threeWord}`;
+  return { page: st.tab, label: `${label} (${zh() ? '中文' : 'English'})` };
+}
+
 function renderDrawer() {
   const p = store.active();
   const vs = store.versions();
@@ -472,14 +489,15 @@ function renderDrawer() {
     <div class="card"><h2>Language</h2>
       <p class="note">Switches every tab (survey, videos, diagrams, 3D mouth and words) between English and Mandarin Chinese sounds. Answers are kept separately for each language.</p>
       <div class="toggle2"><button class="btn lang${zh() ? '' : ' on'}" data-lang="en">English</button><button class="btn lang${zh() ? ' on' : ''}" data-lang="zh">中文 Mandarin</button></div></div>
+    ${notes.notesCardHTML(noteContext())}
     <div class="card"><h2>Person</h2>
       <p class="note">Everything (survey, flags, notes) is saved per person.</p>
       <div class="row wrap"><select id="s-person">${store.profiles().map((x) => `<option value="${x.id}"${x.id === p.id ? ' selected' : ''}>${esc(x.name)}${x.locked ? ' 🔒' : ''}</option>`).join('')}</select>
       <button class="btn small" id="s-add">➕ New person</button></div>
       <label class="field">Name <input id="s-name" type="text" value="${esc(p.name)}"></label>
     </div>
-    <div class="card"><h2>Notes</h2>
-      <textarea id="s-notes" rows="4" placeholder="Observations, what the therapist said, what helped…">${esc(p.notes)}</textarea>
+    <div class="card"><h2>About ${esc(p.name)}</h2>
+      <textarea id="s-notes" rows="4" placeholder="What the therapist said, what helped… (changes to the app go in Notes for improvement)">${esc(p.notes)}</textarea>
     </div>
     <div class="card"><h2>Lock in</h2>
       <p class="note">${p.locked ? `🔒 Survey locked in${p.lockedAt ? ' on ' + new Date(p.lockedAt).toLocaleDateString() : ''}. Flashcards keep updating the heat map.` : 'Lock in saves a snapshot of the heat map to the version log and freezes the survey answers, so later changes are easy to compare.'}</p>
@@ -494,7 +512,7 @@ function renderDrawer() {
     <div class="card"><h2>3D mouth</h2>
       <label class="toggle"><input type="checkbox" id="s-cut" ${store.ui().cutaway ? 'checked' : ''}> Cutaway view by default</label>
       <label class="toggle"><input type="checkbox" id="s-detail" ${(store.ui().detail ?? 2) >= 2 ? 'checked' : ''}> High detail (4x mesh). Turn off if the 3D feels slow.</label></div>
-    <div class="card"><h2>Database</h2>
+    <div class="card" id="s-db"><h2>Family database</h2>
       <p class="note">Status: <b>${esc(ss.status)}</b> ${esc(ss.detail || '')}</p>
       ${ss.signedIn ? '<div class="row wrap"><button class="btn small sky" id="s-sync">Sync now</button><button class="btn small" id="s-check">Check tables</button><button class="btn small" id="s-out">Sign out</button></div>'
         : '<div class="field"><input id="s-email" type="email" placeholder="email" autocomplete="username"><input id="s-pass" type="password" placeholder="password" autocomplete="current-password"><button class="btn small mint" id="s-in">Sign in to sync</button></div>'}
@@ -505,6 +523,8 @@ function renderDrawer() {
       <p class="note">Older versions still run from here. They share the same saved answers.</p>
       <div class="row wrap"><a class="btn small sun" href="v2/index.html">V2: five tabs + lungs-to-nose 3D</a></div>
       <div class="row wrap" style="margin-top:8px"><a class="btn small sun" href="v1/index.html">V1 lessons</a><a class="btn small sun" href="v1/public/booth.html">🎙️ V1 Voice Booth</a></div></div>`;
+  notes.wireNotes($('#drawer-body'), { getContext: noteContext, version: APP_VERSION, toast,
+    onSignIn: () => { $('#s-db').scrollIntoView({ behavior: 'smooth' }); $('#s-email')?.focus({ preventScroll: true }); } });
   const rerender = () => { store.setNotes($('#s-notes').value); };
   $('#s-person').addEventListener('change', (e) => { store.setActive(e.target.value); st.surveyMode = null; st.surveyIdx = 0; st.deckOrder = []; renderDrawer(); renderScreen(); });
   $('#s-add').addEventListener('click', () => { const n = prompt('Name of the new person?'); if (n) { store.addProfile(n); st.surveyMode = null; st.surveyIdx = 0; st.deckOrder = []; renderDrawer(); renderScreen(); } });
@@ -519,7 +539,7 @@ function renderDrawer() {
   document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { switchLanguage(b.dataset.lang); renderDrawer(); }));
   const si = $('#s-in'); if (si) si.addEventListener('click', async () => { const r = await store.signIn($('#s-email').value, $('#s-pass').value); if (r.error) toast(r.error, true); renderDrawer(); });
   const so = $('#s-out'); if (so) so.addEventListener('click', async () => { await store.signOut(); renderDrawer(); });
-  const sy = $('#s-sync'); if (sy) sy.addEventListener('click', async () => { await store.pull(); await store.push(); renderDrawer(); });
+  const sy = $('#s-sync'); if (sy) sy.addEventListener('click', async () => { await store.pull(); await store.push(); await Promise.all([clips.sync(), notes.sync()]); renderDrawer(); });
   const ck = $('#s-check'); if (ck) ck.addEventListener('click', async () => { $('#s-out-text').textContent = await store.checkTables(); });
 }
 function openDrawer(open) {
@@ -568,4 +588,5 @@ window.addEventListener('hashchange', () => { const h = location.hash.slice(1); 
 const first = location.hash.slice(1);
 st.tab = TABS.some((t) => t.id === first) ? first : 'survey';
 go(st.tab);
+store.onSignedIn(() => { clips.sync(); notes.sync(); });
 store.initSync().then(() => { $('#net-pill').textContent = store.syncState.status; if (store.syncState.signedIn) renderScreen(); });
