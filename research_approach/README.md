@@ -11,7 +11,7 @@ Everyone speaks with small quirks and an accent. The aim is not to "fix" speech 
 | **Articulation (a sound is made in the wrong place or way)** | A "lisp" on S/Z (tongue pokes forward, or air escapes over the sides); a "w-like" R; TH made as F, D or T | Habit; difficulty feeling where the tongue is; sometimes hearing differences |
 | **Phonological patterns (a whole group of sounds is simplified)** | Fronting (K→T), stopping (S→T, F→P), gliding (R/L→W/Y), cluster reduction ("spoon"→"poon"), dropping final consonants ("cat"→"ca") | Normal in younger children; a concern if it lingers beyond the typical age |
 | **Motor speech (planning or coordinating the movement)** | Inconsistent errors, groping for mouth positions, speech gets worse with longer words | Childhood apraxia of speech, low muscle tone. Needs an SLP |
-| **Structure and hearing** | Distorted S/SH, nasal-sounding speech, muffled speech | Tongue-tie, gaps or alignment of teeth (missing front teeth are very common at age 6), cleft or palate differences, repeated ear infections or hearing loss |
+| **Structure and hearing** | Distorted S/SH, nasal-sounding speech, muffled speech | Tongue-tie, gaps or alignment of teeth (missing front teeth are very common while baby teeth are falling out), cleft or palate differences, repeated ear infections or hearing loss |
 | **Language background and accent** | Sounds from another language substituted, missing word endings, V↔W, TH↔S/D/Z | A second language has different sounds. This is a difference, not a disorder |
 | **Fluency and voice** | Repetitions, blocks, hoarse or very nasal voice | Outside this app. See an SLP |
 
@@ -30,7 +30,7 @@ Charts vary by source and country. As a *rough* shape (check a current chart suc
 - Later (about 5 to 7): s, z, sh, ch, j, l, v, TH, and R, often the last.
 - Blends and clusters (spoon, tree, plane) come after the single sounds.
 
-At age 6, R and TH still being unsettled is common. A persistent S/Z error, many errors across a whole group of sounds, or speech others struggle to understand is worth an assessment.
+R and TH are often among the last to settle. A persistent S/Z error, many errors across a whole group of sounds, or speech others struggle to understand is worth an assessment.
 
 ## 3. Approaches that therapists use (and parents can echo)
 
