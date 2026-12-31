@@ -1,7 +1,7 @@
 # Speech Therapy — Schematic
 
-**Status:** Schematic v0.2. Answers from `01 Plan/convo v8.md` are folded in. No code yet.
-**For:** Felix (age 6). Practises English and Mandarin (Chinese) sounds, starting with **S**.
+**Status:** Schematic v0.2. Answers from `01 Plan/convo v8.md` are folded in. The app is built and at version 3.1 (`app/main.js`). The original lesson app and Voice Booth are archived in `v1/` and still run from Settings; the design below describes that lesson app.
+**For:** Felix. Practises English and Mandarin (Chinese) sounds, starting with **S**.
 **Used by:** Felix alone on the iPad, about **10 minutes a day**. Grown-ups guide it for the first while.
 **Look:** Family Habits style (playful, tactile, bold). See §10.
 
@@ -226,13 +226,15 @@ Reuse the Family Habits design tokens so the family's apps feel like one set:
 | Milestone | Outcome | Status |
 |-----------|---------|--------|
 | M0 | Schematic, convo questions | Done |
-| M1 | Voice Booth + lesson tables; grown-ups record first English and Chinese model words | Pending |
-| M2 | Lesson player with model playback (0.5× / 0.75× / 1×, pitch options) | Pending |
-| M3 | Client-side check, calibrated on the grown-up recordings; stars | Pending |
-| M4 | 15 English and 15 Chinese lessons with variants, loaded from the database | Pending |
-| M5 | Family Habits look, path map, gear panel, bundled offline fallback | Pending |
-| M6 | Sessions and attempts saved to Supabase; registry updated | Pending |
-| M7 | Lesson editor for extensions; `index_summary.html` | Pending |
+| M1 | Voice Booth + lesson tables; grown-ups record first English and Chinese model words | Code verified (`v1/public/booth.html`, `supabase/schema.sql`); recordings not verified |
+| M2 | Lesson player with model playback (0.5× / 0.75× / 1×, pitch options) | Verified in `v1/`: the three speeds; pitch stays fixed, no pitch options |
+| M3 | Client-side check, calibrated on the grown-up recordings; stars | Partial in `v1/`: stars from length, loudness and hiss; no comparison with the recordings |
+| M4 | 15 English and 15 Chinese lessons with variants, loaded from the database | Verified in code: 15 + 15 draft lessons, one variant each, database load with bundled copy |
+| M5 | Family Habits look, path map, gear panel, bundled offline fallback | Verified in `v1/` |
+| M6 | Sessions and attempts saved to Supabase; registry updated | Code verified (`v1/public/app.js`, `supabase/schema.sql`); database not checked |
+| M7 | Lesson editor for extensions; `index_summary.html` | Verified in `v1/`: booth editing, new draft lessons, `public/index_summary.html` |
+
+Status was checked against the code on 2026-12-31. The database, the recordings and iPad testing were not checked.
 
 Each milestone is tried on Felix's iPad before moving on.
 

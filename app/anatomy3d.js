@@ -1,7 +1,7 @@
 // Builders for the parts of the speech system outside the mouth: head and torso skin, nose and nasal cavity,
 // throat, voice box, windpipe, food pipe, bronchi, lungs and diaphragm.
 // All shapes are laid out in the same side-view "px" space as geom.js (front of the face is +x, y grows downward,
-// z is sideways). About 37 px is 1 cm for a six-year-old. Stylised, but in the right places and proportions.
+// z is sideways). About 37 px is 1 cm at child scale. Stylised, but in the right places and proportions.
 import * as THREE from 'three';
 
 export const W = (x, y, z = 0) => new THREE.Vector3((x - 300) / 100, (300 - y) / 100, z / 100);
